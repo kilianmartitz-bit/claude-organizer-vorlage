@@ -144,3 +144,8 @@ So läuft es danach immer weiter.
 | PR, Merge | der Vorschlag, einen Branch in den fertigen Stand zu übernehmen, und die Übernahme selbst |
 | Skill, Plugin | eine fertige Anleitung für Claude, die du mit `/name` aufrufst, und das Paket, in dem sie kommt |
 | Subagent | ein Helfer, den ein Chat für eine Teilaufgabe startet |
+
+## Lizenz
+
+[MIT](LICENSE): Du darfst die Vorlage frei benutzen, ändern und weitergeben, solange der Lizenztext dabeibleibt. Die Skills von Matt Pocock
+sind nicht enthalten und haben ihre eigene Lizenz.
