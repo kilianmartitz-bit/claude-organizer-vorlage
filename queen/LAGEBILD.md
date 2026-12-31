@@ -19,6 +19,14 @@ Zuletzt geändert: JJJJ-MM-TT
 |---|---|---|---|
 | JJJJ-MM-TT | `vereins-seite` | Termine für die neue Saison eintragen | du |
 
+## Geparkte Aufträge
+
+Wünsche zu Projekten, die noch kein Repo haben. Gibt es das Repo, wird daraus ein Ticket und die Zeile fällt weg.
+
+| Seit | Projekt | Dein Wortlaut |
+|---|---|---|
+| JJJJ-MM-TT | `rezept-sammlung` | „Ich will aus drei Rezepten eine Einkaufsliste machen.“ |
+
 ## Abhängigkeiten
 
 - `vereins-seite#8` wartet auf nichts. Beispiel für einen Eintrag: „`a#1` wartet auf `b#2`, weil …“

@@ -20,12 +20,13 @@ Jedes Projekt hat genau einen Namen, klein geschrieben und mit Bindestrichen. Er
   nur Arbeitskopien. Am Ende jeder Sitzung ist alles hochgeladen.
 - **Chats starten im Ordner ihres Projekts**, nicht im Überordner.
 - **Zusätzliche Arbeitskopien** (Worktrees) liegen unter `<projekt>/.claude/worktrees/`. Der Ordner steht in `.gitignore`.
-- **Nie hochgeladen werden:** Passwörter, Schlüssel, private Adressen, Gesundheits- und Bankdaten, Angaben über andere Personen.
-  Das gilt auch für Commits, Tickets, PRs und Testdaten. Im Zweifel fragt Claude dich vorher.
+- **Nie hochgeladen werden:** Passwörter, Schlüssel, private Adressen, Gesundheits- und Bankdaten, Angaben über andere Personen
+  ohne deren Einverständnis. Das gilt auch für Commits, Tickets, PRs und Testdaten. Im Zweifel fragt Claude dich vorher.
 
 ## 3. Tickets
 
-- Jede Aufgabe ist ein Ticket (GitHub-Issue) im Repo ihres Projekts. Arbeit ohne Ticket bekommt zuerst eins.
+- Jede Aufgabe ist ein Ticket (GitHub-Issue) im Repo ihres Projekts. Arbeit ohne Ticket bekommt zuerst eins. Ausgenommen sind nur die
+  Einrichtung (Abschnitt 8) und `docs/STAND.md`, sie gehen direkt auf `main`.
 - Jedes Ticket sagt, woran man erkennt, dass es fertig ist: „Fertig, wenn …“.
 - Schreibweise überall: `<projekt>#<nummer>`.
 - Fertig ist ein Ticket, wenn die Änderung auf `main` ist. Dann wird es geschlossen.
@@ -44,6 +45,7 @@ Die ersten fünf kommen aus den Skills von Matt Pocock, `/setup-matt-pocock-skil
 | `in-arbeit` | zusätzlich: Ein Chat arbeitet gerade daran |
 
 Vor jedem Start nachsehen, ob `in-arbeit`, ein Branch oder ein offener PR schon da ist. Sonst wird etwas doppelt gebaut.
+Den eigenen Branch, der im Ticket steht, setzt der Hauptchat fort.
 
 | Was passiert | Labels | Wer |
 |---|---|---|
@@ -51,7 +53,8 @@ Vor jedem Start nachsehen, ob `in-arbeit`, ein Branch oder ein offener PR schon 
 | Eine Antwort von dir fehlt | `needs-info` statt `ready-for-agent`, `in-arbeit` weg | Hauptchat |
 | Du musst selbst etwas tun | `ready-for-human` statt `ready-for-agent`, `in-arbeit` weg | Hauptchat |
 | Du hast geantwortet | `ready-for-agent` statt `needs-info` oder `ready-for-human` | wer die Antwort einträgt |
-| PR ist fertig | `in-arbeit` weg, bei Gelb und Rot `ready-for-human` | Hauptchat |
+| PR ist fertig | `in-arbeit` weg, bei Gelb und Rot `ready-for-human` statt `ready-for-agent` | Hauptchat |
+| Du willst am PR etwas anders | `ready-for-agent` statt `ready-for-human` | wer deine Antwort einträgt |
 
 ### Fragen an dich
 
@@ -94,8 +97,11 @@ Bis zur Antwort steht still: die Wochenansicht.
 | Gelb | sichtbare Änderung | du, über die Queen oder im Hauptchat |
 | Rot | Geld, persönliche Daten, Server, Zugang von außen, Löschen, Veröffentlichen | du, im Hauptchat des Projekts |
 
-Der Hauptchat nennt die Stufe mit einem Satz Begründung im PR. Im Zweifel gilt die höhere Stufe. Löst ein Merge von selbst eine
-Veröffentlichung aus, ist er Rot.
+Im PR stehen die Stufe mit einem Satz Begründung, was geprüft ist und was nicht, und bei sichtbaren Änderungen: „So probierst du es aus“
+mit geschätzter Dauer. Im Zweifel gilt die höhere Stufe. Jeder Schritt, der etwas veröffentlicht, ist Rot, auch ohne Merge oder wenn ein Merge
+ihn auslöst.
+
+Sagst du Nein oder willst etwas anders, kommt das als `## Änderung` in den PR. Der Hauptchat arbeitet im selben PR weiter.
 
 ## 5. Chats
 
@@ -142,10 +148,10 @@ darf strenger sein, aber nichts lockern.
 
 Das macht der Hauptchat beim ersten Start zusammen mit dir:
 
-1. Prüfen, dass Repo, Ordner und Eintrag in `../organizer/projekte.md` denselben Namen haben. Fehlt der Eintrag, sagt er dir, dass die
+1. Prüfen, dass das Projekt auf GitHub liegt, sonst ein privates Repo anlegen. Prüfen, dass Repo, Ordner und Eintrag in `../organizer/projekte.md` denselben Namen haben. Fehlt der Eintrag, sagt er dir, dass die
    Queen ihn anlegen soll.
 2. Fehlen die Labels aus Abschnitt 3, sie anlegen. `in-arbeit` gehört nicht zu den Skills und fehlt immer:
    `gh label create in-arbeit --description "Ein Chat arbeitet gerade daran"`
 3. `.claude/worktrees/` und Dateien mit Passwörtern (zum Beispiel `.env`) in `.gitignore` eintragen.
-4. `CLAUDE.md` und `docs/STAND.md` mit dir ausfüllen. Was noch nicht feststeht, bleibt weg statt geraten zu werden.
-5. Alles auf `main` hochladen. Für die Einrichtung braucht es kein Ticket.
+4. `CLAUDE.md` und `docs/STAND.md` mit dir ausfüllen. Gibt es sie schon, nur ergänzen, was aus `../organizer/vorlagen/` fehlt. Was noch nicht feststeht, bleibt weg statt geraten zu werden.
+5. Alles auf `main` hochladen.
